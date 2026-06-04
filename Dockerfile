@@ -25,6 +25,13 @@ COPY ./Docker ./Docker
 
 RUN chmod +x ./Docker/scripts/* && dos2unix ./Docker/scripts/*
 
+# Railway inyecta las variables del servicio como build args.
+# Leemos DATABASE_PROVIDER desde ahi (no se hardcodea).
+# DOCKER_ENV=true evita que el script lo sobreescriba leyendo el .env vacio.
+ARG DATABASE_PROVIDER
+ENV DATABASE_PROVIDER=$DATABASE_PROVIDER
+ENV DOCKER_ENV=true
+
 RUN ./Docker/scripts/generate_database.sh
 
 RUN npm run build
