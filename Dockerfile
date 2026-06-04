@@ -63,4 +63,4 @@ ENV DOCKER_ENV=true
 
 EXPOSE 8080
 
-CMD ["/bin/bash", "-c", "npm run db:deploy; npm run start:prod"]
+CMD ["/bin/bash", "-c", "npm run start:prod"]
