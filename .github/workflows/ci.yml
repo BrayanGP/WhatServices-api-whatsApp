@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [dev]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_PROVIDER: postgresql
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build
+        run: |
+          echo "Building WhatServices-api-whatsApp..."
+          npm run build || {
+            echo "::error::Build failed. Revisa errores de TypeScript/tsup arriba."
+            exit 1
+          }
+          echo "Build OK ✅"
