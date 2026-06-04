@@ -1,6 +1,9 @@
 .env
 node_modules/
-dist/
+/dist
 instances/
 *.log
 .DS_Store
+
+# El UI del manager viene pre-construido y debe versionarse
+!manager/dist
